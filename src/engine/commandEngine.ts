@@ -615,7 +615,7 @@ export function runCommand(rawInput: string, ctx: CommandContext = { cwd: '~', h
         { text: '  dimitrije impact                    Verified Before -> After production diff', tone: 'cyan' },
         { text: '  dimitrije projects [slug]           Inspect makefast, reassistant, ghac, terrashield', tone: 'cyan' },
         { text: '  dimitrije career [--company <name>] Career history formatted as git log (2017 -> 2026)', tone: 'cyan' },
-        { text: '  dimitrije checks                    6/6 passing production verification checks', tone: 'cyan' },
+        { text: '  dimitrije checks                    7/7 verified production & benchmark checks', tone: 'cyan' },
         { text: '  dimitrije stack                     Technical stack, education & security cert', tone: 'cyan' },
         { text: '  dimitrije contact [--copy]          Contact details & copy email to clipboard', tone: 'cyan' },
         { text: '  dimitrije open <target>             Open github | linkedin | reassistant | makefast | ghac', tone: 'cyan' },
@@ -755,7 +755,7 @@ export function runCommand(rawInput: string, ctx: CommandContext = { cwd: '~', h
   if (sub === 'checks' || sub === 'ci') {
     if (hasJson) return { lines: jsonLines(CI_CHECKS) };
     const lines: TermLine[] = [
-      { text: 'PRODUCTION VERIFICATION CHECKS  (6/6 passed)', tone: 'accent' },
+      { text: `PRODUCTION VERIFICATION CHECKS  (${CI_CHECKS.length}/${CI_CHECKS.length} passed)`, tone: 'accent' },
       { text: '' },
     ];
     for (const c of CI_CHECKS) {

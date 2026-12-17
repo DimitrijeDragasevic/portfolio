@@ -121,7 +121,7 @@ export default function App() {
                 <span className="t-green">+2,314</span> <span className="t-red">−608</span>
               </span>
               <span className="lua-seg hide-mobile">
-                <span className="t-green">✓ 6/6</span>
+                <span className="t-green">✓ 7/7</span>
               </span>
             </div>
 
