@@ -522,7 +522,7 @@ export function runCommand(rawInput: string, ctx: CommandContext = { cwd: '~', h
         { text: '  ██    ██   OS:      Dimitrije.OS v9.0 (Rust / AI / Platform)', tone: 'green' },
         { text: '  ██    ██   Host:    Belgrade, Serbia (CET · Remote)', tone: 'normal' },
         { text: '  ██▄  ▄██   Uptime:  9+ years (100% prod SLA · 2m MTTR)', tone: 'green' },
-        { text: '   ▀████▀    Crates:  17 (Makefast · 258 modules · 745 commits)', tone: 'accent' },
+        { text: '   ▀████▀    Makefast: 33ms 10GB DB fork (1,832x) · 214ms live app+DB', tone: 'accent' },
         { text: '             Data:    120k+ listings · 93 raw SQL migrations (1.3s)', tone: 'cyan' },
         { text: '             Evals:   95.4% vision acc · 0 false positives (197 photos)', tone: 'green' },
         { text: `             Contact: ${PROFILE.email}`, tone: 'cyan' },

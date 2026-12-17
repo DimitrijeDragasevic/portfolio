@@ -4,7 +4,7 @@ import { ShellView } from './components/ShellView';
 const BOOT_SEQUENCE = [
   '[0.012] kernel  :: dimitrije.os v9.0 (rust · distributed systems · applied ai)',
   '[0.094] mount   :: /dev/reassistant → 27 feeds · 120,482 active listings [ok]',
-  '[0.188] mount   :: /dev/makefast    → 17 rust crates · cow tri-fork      [ok]',
+  '[0.188] mount   :: /dev/makefast    → 33ms 10gb db fork · 100/100 replay [ok]',
   '[0.296] sync    :: /dev/atum-gcp    → 32 cloud run · 100.00% uptime      [ok]',
   '[0.412] verify  :: /dev/vision-eval → 95.4% acc · 0 false positives      [ok]',
   '[0.510] ready   :: launching interactive shell → `dimitrije help`',
