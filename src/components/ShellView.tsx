@@ -5,6 +5,7 @@ import {
   type TermLine,
 } from '../engine/commandEngine';
 import { PROFILE } from '../data/portfolioData';
+import { trackAction, trackCommand } from '../telemetry/otel';
 
 interface ShellEntry {
   id: number;
@@ -74,10 +75,11 @@ export function ShellView({ onCommandRun }: ShellViewProps) {
     }
   }, [entries]);
 
-  const execute = (raw: string) => {
+  const execute = (raw: string, source: 'typed' | 'chip' = 'typed') => {
     const cmd = raw.trim();
     if (!cmd) return;
 
+    const t0 = performance.now();
     const nextHistory = [cmd, ...history];
     setHistory(nextHistory);
     setHistIdx(-1);
@@ -85,15 +87,18 @@ export function ShellView({ onCommandRun }: ShellViewProps) {
     onCommandRun?.();
 
     const result = runCommand(cmd, { cwd, history: nextHistory });
+    trackCommand(cmd, source, performance.now() - t0);
 
     if (result.newCwd) {
       setCwd(result.newCwd);
     }
     if (result.copyEmail) {
       navigator.clipboard?.writeText(PROFILE.email).catch(() => {});
+      trackAction('copy_email');
     }
     if (result.openUrl) {
       window.open(result.openUrl, '_blank', 'noopener,noreferrer');
+      trackAction('open_link', result.openUrl);
     }
     if (result.clear) {
       setEntries([]);
@@ -157,7 +162,7 @@ export function ShellView({ onCommandRun }: ShellViewProps) {
             className="quick-chip"
             onClick={(e) => {
               e.stopPropagation();
-              execute(cmd);
+              execute(cmd, 'chip');
             }}
           >
             {cmd}
@@ -194,7 +199,12 @@ export function ShellView({ onCommandRun }: ShellViewProps) {
                 style={{ animationDelay: `${Math.min(i * 18, 280)}ms` }}
               >
                 {line.url ? (
-                  <a href={line.url} target="_blank" rel="noreferrer">
+                  <a
+                    href={line.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={() => trackAction('click_link', line.url)}
+                  >
                     {line.text}
                   </a>
                 ) : (

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ShellView } from './components/ShellView';
+import { initTelemetry, trackAction } from './telemetry/otel';
 
 const BOOT_SEQUENCE = [
   '[0.012] kernel  :: dimitrije.os v9.0 (rust · distributed systems · applied ai)',
@@ -30,6 +31,7 @@ export default function App() {
   const [clock, setClock] = useState(getBelgradeTime);
 
   useEffect(() => {
+    initTelemetry();
     const id = window.setInterval(() => setClock(getBelgradeTime()), 15_000);
     return () => window.clearInterval(id);
   }, []);
@@ -51,6 +53,7 @@ export default function App() {
   }, [bootPhase]);
 
   const handleReboot = () => {
+    trackAction('reboot');
     setSessionKey((k) => k + 1);
     setCmdCount(1);
     setBootPhase('booting');
